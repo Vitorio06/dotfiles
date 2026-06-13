@@ -1,0 +1,44 @@
+# Starship — Configuração para dev
+format = """
+[╭─](bold blue) $username$hostname $directory$git_branch$git_status$nodejs$python$rust$golang
+[╰─](bold blue)$character """
+
+[username]
+style_user = "bold green"
+format = "[$user]($style)"
+show_always = true
+
+[hostname]
+ssh_only = false
+format = "@[$hostname](bold yellow) "
+
+[directory]
+style = "bold cyan"
+truncate_to_repo = true
+truncation_length = 4
+
+[git_branch]
+format = "on [$symbol$branch]($style) "
+symbol = " "
+style = "bold purple"
+
+[git_status]
+format = '([\[$all_status$ahead_behind\]]($style) )'
+style = "bold red"
+
+[nodejs]
+format = "via [$symbol($version )]($style)"
+symbol = "⬢ "
+style = "bold green"
+
+[python]
+format = "via [${symbol}${pyenv_prefix}(${version} )(\\($virtualenv\\) )]($style)"
+symbol = "🐍 "
+
+[rust]
+format = "via [$symbol($version )]($style)"
+symbol = "🦀 "
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[✘](bold red)"
